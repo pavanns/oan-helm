@@ -20,7 +20,7 @@ to the Gen 2 Farmer Registry's Partner API (`/partner/ingest_data`), once sendin
 | PostgreSQL StatefulSet (`<release>-postgres`, 10 Gi): Odoo's own database `oan` | `postgres` | Always |
 | ConfigMap `<release>`: `odoo.conf` without passwords, and the module install script | `odoo` | Always |
 | ECR pull secret `oan-import-external-records-ecr`: hook Job + CronJob every 6 hours, node IAM role | `ecrPullSecret` | Enabled |
-| VirtualService `<release>` | `virtualService` | Off |
+| VirtualService `<release>` | `virtualService` | Off (on in dev) |
 
 Each start of the pod runs two init containers before Odoo serves:
 
@@ -38,7 +38,9 @@ Without a route: `kubectl -n farmer-services port-forward svc/<release>-odoo 806
 log in as `admin` with the Secret's `ODOO_ADMIN_PASSWORD`. `GET /web/health` answers without a login.
 
 For a public route set `virtualService.enabled`, `virtualService.host` (an agreed host in the environment's
-`endpoints.yaml`) and `virtualService.gateway`; Odoo then runs with `proxy_mode`.
+`endpoints.yaml`) and `virtualService.gateway`; Odoo then runs with `proxy_mode`. Dev has it on:
+https://import-external-records.development.oanstaging.com (`publicHosts.importExternalRecords`), through
+`istio-system/development`. Staging has no route yet.
 
 ## What it writes
 

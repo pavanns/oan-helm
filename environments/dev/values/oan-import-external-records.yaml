@@ -6,10 +6,19 @@
 #
 # Nothing here sends to the registry: Send farmers to the Registry (g2p_ati_gen2_publish.enabled) is off at install
 # and is turned on in Imported Records -> Configurations -> Settings once agreed. The Partner API URL below is only
-# filled in when the parameter has no value yet. No public route: reach Odoo with kubectl port-forward.
+# filled in when the parameter has no value yet.
 odoo:
   settings:
     g2p_ati_gen2_publish.partner_api_url: http://farmer-registry-partner-api.farmer.svc.cluster.local
+
+# The Odoo UI at https://import-external-records.development.oanstaging.com (publicHosts.importExternalRecords in
+# environments/dev/endpoints.yaml), through the development Gateway: the reverse proxy ends TLS with the
+# *.development.oanstaging.com certificate. Odoo runs with proxy_mode. The login page is public: the user admin's
+# password (Secret key ODOO_ADMIN_PASSWORD) is random, and the database manager is off.
+virtualService:
+  enabled: true
+  host: import-external-records.development.oanstaging.com
+  gateway: istio-system/development
 
 postgres:
   storage: 10Gi

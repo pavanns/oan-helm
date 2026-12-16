@@ -9,8 +9,8 @@
 #   3. helm upgrade --install oan-import-external-records charts/oan-import-external-records -n farmer-services \
 #        -f environments/dev/values/oan-import-external-records.yaml
 #   4. kubectl -n farmer-services get pods -l app.kubernetes.io/instance=oan-import-external-records; the init
-#      container "modules" installs the modules into database oan. kubectl port-forward
-#      svc/oan-import-external-records-odoo 8069, then log in as admin with ODOO_ADMIN_PASSWORD.
+#      container "modules" installs the modules into database oan. Open
+#      https://import-external-records.development.oanstaging.com and log in as admin with ODOO_ADMIN_PASSWORD.
 #   5. Only once agreed: turn on Send farmers to the Registry in Imported Records -> Configurations -> Settings.
 
 image:
